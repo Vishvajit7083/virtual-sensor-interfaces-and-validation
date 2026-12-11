@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/virtual-sensor-sample.v1.json",
+  "title": "VirtualSensorSample",
+  "description": "Interface schema for simulated sensor monitor records (synthetic data only).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sample_id",
+    "timestamp",
+    "sensor",
+    "value",
+    "threshold",
+    "status"
+  ],
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "pattern": "^(SAMPLE-\\d{4}|SYNTH-[A-Z0-9-]+)$",
+      "description": "Synthetic sample identifier preserved as text."
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+      "description": "ISO-8601 UTC timestamp."
+    },
+    "sensor": {
+      "type": "string",
+      "enum": ["voltage", "current", "temperature"]
+    },
+    "value": {
+      "type": "number"
+    },
+    "threshold": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "pending", "closed"]
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "sensor": { "const": "voltage" } } },
+      "then": {
+        "properties": {
+          "value": { "minimum": 0, "maximum": 120 },
+          "threshold": { "minimum": 0, "maximum": 120 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "sensor": { "const": "current" } } },
+      "then": {
+        "properties": {
+          "value": { "minimum": 0, "maximum": 100 },
+          "threshold": { "minimum": 0, "maximum": 100 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "sensor": { "const": "temperature" } } },
+      "then": {
+        "properties": {
+          "value": { "minimum": -40, "maximum": 125 },
+          "threshold": { "minimum": -40, "maximum": 125 }
+        }
+      }
+    }
+  ]
+}

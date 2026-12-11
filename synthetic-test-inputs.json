@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "classification": "SYNTHETIC_TEST_DATA",
+    "purpose": "Interface validation test cases T01-T04"
+  },
+  "cases": [
+    {
+      "test_id": "T01",
+      "test_case": "Normal input",
+      "source": "practice-data.csv (row 1)",
+      "payload": {
+        "sample_id": "SAMPLE-0001",
+        "timestamp": "2026-01-01T08:00:00Z",
+        "sensor": "voltage",
+        "value": 42,
+        "threshold": 60,
+        "status": "open"
+      }
+    },
+    {
+      "test_id": "T02",
+      "test_case": "Missing or empty input",
+      "source": "SYNTHETIC_EDGE_CASE",
+      "payload": {
+        "sample_id": "SYNTH-EMPTY-0001",
+        "timestamp": "2026-01-02T08:00:00Z",
+        "sensor": "voltage",
+        "value": "",
+        "threshold": 60,
+        "status": "open"
+      }
+    },
+    {
+      "test_id": "T03",
+      "test_case": "Constraint violation",
+      "source": "SYNTHETIC_EDGE_CASE",
+      "payload": {
+        "sample_id": "SYNTH-VIOL-0001",
+        "timestamp": "2026-01-02T09:00:00Z",
+        "sensor": "voltage",
+        "value": -15,
+        "threshold": 60,
+        "status": "open"
+      }
+    },
+    {
+      "test_id": "T04",
+      "test_case": "Unknown sensor channel (extra boundary check)",
+      "source": "SYNTHETIC_EDGE_CASE",
+      "payload": {
+        "sample_id": "SYNTH-SENS-0001",
+        "timestamp": "2026-01-02T10:00:00Z",
+        "sensor": "pressure",
+        "value": 50,
+        "threshold": 60,
+        "status": "pending"
+      }
+    }
+  ]
+}
